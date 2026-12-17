@@ -49,3 +49,67 @@ menuBtn.addEventListener("click", function () {
   menuBtn.setAttribute("aria-expanded", isOpen);
   menuBtn.textContent = isOpen ? "Close" : "Menu";
 });
+
+// Contact form: check every field, then open the message in the visitor's email app
+const form = document.getElementById("contact-form");
+
+function checkField(field) {
+  const value = field.value.trim();
+  let error = "";
+
+  if (value === "") {
+    error = {
+      name: "Enter your name.",
+      email: "Enter your email address.",
+      message: "Write a message."
+    }[field.id];
+  } else if (field.id === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    error = "Enter a full email address, like name@example.com.";
+  }
+
+  document.getElementById(field.id + "-error").textContent = error;
+  field.setAttribute("aria-invalid", error !== "");
+  return error === "";
+}
+
+// The form is only on the contact page
+if (form) {
+  const fields = [form.elements["name"], form.elements["email"], form.elements["message"]];
+
+  // Use the messages above instead of the browser's own pop-ups
+  form.noValidate = true;
+
+  fields.forEach(function (field) {
+    field.addEventListener("input", function () {
+      // Once a field has been marked wrong, re-check it while the visitor types
+      if (field.getAttribute("aria-invalid") === "true") {
+        checkField(field);
+      }
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const wrongFields = fields.filter(function (field) {
+      return !checkField(field);
+    });
+    const status = document.getElementById("form-status");
+
+    if (wrongFields.length > 0) {
+      status.textContent = "";
+      wrongFields[0].focus();
+      return;
+    }
+
+    const [name, email, message] = fields.map(function (field) {
+      return field.value.trim();
+    });
+    const subject = "Portfolio message from " + name;
+    const body = message + "\n\n" + name + "\n" + email;
+
+    status.textContent = "Your email app should open with the message ready. Press send there.";
+    window.location.href = "mailto:calebhayford56@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+}

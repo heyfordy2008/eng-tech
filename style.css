@@ -185,7 +185,7 @@ main > section {
 /* Contact (Grid) */
 .contact {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 2fr 3fr;
   gap: 56px;
 }
 
@@ -202,6 +202,37 @@ address ul {
 address li {
   margin-bottom: 8px;
   overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #6b7290;
+  border-radius: 6px;
+  background-color: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.error {
+  min-height: 1.6em;
+  margin: 2px 0 8px;
+  color: var(--error);
+  font-size: 17px;
 }
 
 .site-footer {

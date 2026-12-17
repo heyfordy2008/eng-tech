@@ -44,6 +44,26 @@
           </ul>
         </address>
       </section>
+
+      <section>
+        <h2>Send me a message</h2>
+        <form id="contact-form" action="mailto:calebhayford56@gmail.com" method="post" enctype="text/plain">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+
+          <button type="submit">Open in my email app</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
     </div>
   </main>
 
