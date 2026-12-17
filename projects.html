@@ -7,6 +7,12 @@
   <title>Projects | Caleb Hayford</title>
   <link rel="icon" href="Logo.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before the page shows, so it doesn't flash white
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">

@@ -16,14 +16,23 @@ if (greeting) {
   greeting.textContent = message + " Welcome to my portfolio.";
 }
 
+// Dark mode: remember the visitor's choice on every page
+const root = document.documentElement;
 const themeBtn = document.getElementById("theme-btn");
 
-themeBtn.addEventListener("click", function () {
-  document.body.classList.toggle("dark");
+function showThemeButtonText() {
+  themeBtn.textContent = root.classList.contains("dark") ? "Light mode" : "Dark mode";
+}
 
-  if (document.body.classList.contains("dark")) {
-    themeBtn.textContent = "Light mode";
-  } else {
-    themeBtn.textContent = "Dark mode";
+themeBtn.addEventListener("click", function () {
+  root.classList.toggle("dark");
+  showThemeButtonText();
+
+  try {
+    localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+  } catch (error) {
+    // Storage is blocked: the theme still changes, it just isn't remembered
   }
 });
+
+showThemeButtonText();
