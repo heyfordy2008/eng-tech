@@ -114,6 +114,11 @@ nav a[aria-current="page"] {
   text-underline-offset: 8px;
 }
 
+/* The menu button is only needed on small screens */
+#menu-btn {
+  display: none;
+}
+
 /* Page content */
 main {
   max-width: 1040px;
@@ -224,6 +229,32 @@ address li {
     flex-wrap: wrap;
     gap: 12px;
     padding: 12px 20px;
+  }
+
+  #menu-btn:not([hidden]) {
+    display: block;
+  }
+
+  #theme-btn {
+    order: 1;
+  }
+
+  #menu-btn {
+    order: 2;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+  }
+
+  nav.can-collapse:not(.open) {
+    display: none;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 4px;
   }
 
   main {

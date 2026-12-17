@@ -36,3 +36,16 @@ themeBtn.addEventListener("click", function () {
 });
 
 showThemeButtonText();
+
+// Mobile menu: the button opens and closes the navigation on small screens
+const menuBtn = document.getElementById("menu-btn");
+const siteNav = document.getElementById("site-nav");
+
+menuBtn.hidden = false;
+siteNav.classList.add("can-collapse");
+
+menuBtn.addEventListener("click", function () {
+  const isOpen = siteNav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "Close" : "Menu";
+});
