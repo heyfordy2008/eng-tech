@@ -1,21 +1,30 @@
 /* Colours (the dark theme changes these values) */
 :root {
+  --green: #0f3d36;
+  --gold: #f6b92b;
   --page: #ffffff;
-  --text: #0a0a0a;
-  --navy: #001780;
-  --heading: navy;
-  --link: #001780;
-  --line: #c5cce6;
+  --panel: #e9f2ef;
+  --text: #10201d;
+  --heading: #0f3d36;
+  --link: #0b6353;
+  --line: #b5cbc5;
+  --field: #ffffff;
   --error: #b00020;
+
+  /* Side space: keeps content at most 1040px wide and centred */
+  --side: max(32px, calc(50% - 520px));
 }
 
 .dark {
-  --page: #121212;
-  --text: #f1f1f1;
-  --heading: lightblue;
-  --link: lightblue;
-  --line: #3b4266;
-  --error: #ff9a9a;
+  --green: #0c332d;
+  --page: #0a1614;
+  --panel: #13302a;
+  --text: #eaf3f0;
+  --heading: #ffffff;
+  --link: #f6b92b;
+  --line: #2f5a51;
+  --field: #0a1614;
+  --error: #ffaba3;
 }
 
 /* Base */
@@ -24,8 +33,10 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
-  overflow-x: clip; /* the full-width banner must not cause sideways scrolling */
   font-family: 'Segoe UI', Tahoma, sans-serif;
   font-size: 20px;
   line-height: 1.6;
@@ -33,20 +44,20 @@ body {
   background-color: var(--page);
 }
 
+main {
+  flex: 1;
+}
+
 h1,
 h2 {
+  margin: 0;
   color: var(--heading);
   line-height: 1.15;
 }
 
-h1 {
-  font-size: 48px;
-  margin: 0 0 32px;
-}
-
 h2 {
-  font-size: 30px;
-  margin: 0 0 12px;
+  margin-bottom: 14px;
+  font-size: 32px;
 }
 
 p {
@@ -57,30 +68,41 @@ a {
   color: var(--link);
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #4d7cff;
+  outline: 3px solid #4d9fff;
   outline-offset: 3px;
 }
 
 button {
-  padding: 8px 16px;
+  padding: 8px 18px;
   border: none;
   border-radius: 6px;
-  background-color: var(--navy);
-  color: white;
+  background-color: var(--gold);
+  color: #10201d;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffd163;
 }
 
 /* Header and navigation (Flexbox) */
 .site-header {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 12px 32px;
+  gap: 32px;
+  padding: 14px var(--side);
+  background-color: var(--green);
 }
 
 .brand {
@@ -104,14 +126,28 @@ nav ul {
 nav a {
   display: block;
   padding: 8px 0;
+  color: white;
   text-decoration: none;
 }
 
 nav a:hover,
 nav a[aria-current="page"] {
   text-decoration: underline;
+  text-decoration-color: var(--gold);
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
+}
+
+#theme-btn,
+#menu-btn {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background-color: transparent;
+  color: white;
+}
+
+#theme-btn:hover,
+#menu-btn:hover {
+  border-color: var(--gold);
 }
 
 /* The menu button is only needed on small screens */
@@ -120,28 +156,36 @@ nav a[aria-current="page"] {
 }
 
 /* Page content */
-main {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 56px 32px;
+.section {
+  padding: 64px var(--side);
 }
 
-main > section {
-  margin-bottom: 64px;
+.page-title {
+  padding: 48px var(--side) 56px;
+  background-color: var(--green);
 }
 
-/* Home page banner: stretches to the full width of the screen */
+.page-title h1 {
+  color: white;
+  font-size: 68px;
+  letter-spacing: -0.02em;
+}
+
+/* Home page banner (Grid) */
 .hero {
-  margin: -56px calc(50% - 50vw) 64px;
-  padding: 88px max(32px, calc(50vw - 488px));
-  background-color: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 56px;
+  align-items: center;
+  padding: 56px var(--side) 88px;
+  background-color: var(--green);
   color: white;
 }
 
 .hero h1 {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   color: white;
-  font-size: clamp(44px, 11vw, 128px);
+  font-size: clamp(44px, 10vw, 116px);
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
@@ -152,34 +196,44 @@ main > section {
 
 .hero .role {
   margin-bottom: 4px;
-  font-size: 26px;
+  color: var(--gold);
+  font-size: 24px;
   font-weight: 600;
 }
 
-/* About (Grid) */
+.profile-photo {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 16px 16px 0 var(--gold);
+}
+
+/* About and skills (Grid) */
 .about {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: 3fr 2fr;
+  gap: 72px;
 }
 
-.profile-photo {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+.about p {
+  margin: 0 0 20px;
 }
 
-/* Skills (Flexbox) */
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 40px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 24px;
+}
+
+.skills li {
+  padding: 6px 16px;
+  border-radius: 6px;
+  background-color: var(--panel);
+  color: var(--heading);
+  font-weight: 600;
 }
 
 /* Projects */
@@ -197,6 +251,7 @@ main > section {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 56px;
+  align-items: start;
 }
 
 address {
@@ -214,6 +269,12 @@ address li {
   overflow-wrap: anywhere;
 }
 
+.form-panel {
+  padding: 32px;
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
 label {
   display: block;
   font-weight: 600;
@@ -223,9 +284,9 @@ input,
 textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #6b7290;
+  border: 1px solid #5f7f78;
   border-radius: 6px;
-  background-color: var(--page);
+  background-color: var(--field);
   color: var(--text);
   font: inherit;
 }
@@ -246,9 +307,9 @@ textarea {
 }
 
 .site-footer {
-  padding: 24px 32px;
-  border-top: 1px solid var(--line);
-  text-align: center;
+  padding: 28px var(--side);
+  background-color: var(--green);
+  color: white;
 }
 
 .site-footer p {
@@ -256,20 +317,41 @@ textarea {
   margin: 0;
 }
 
+/* Tablet view: stack the side-by-side sections */
+@media (max-width: 900px) {
+  .hero,
+  .about,
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 17vw, 116px);
+  }
+
+  .profile-photo {
+    max-width: 320px;
+  }
+}
+
 /* Mobile view */
 @media (max-width: 700px) {
+  :root {
+    --side: 20px;
+  }
+
   body {
     font-size: 18px;
   }
 
-  h1 {
-    font-size: 38px;
+  h2 {
+    font-size: 28px;
   }
 
   .site-header {
     flex-wrap: wrap;
     gap: 12px;
-    padding: 12px 20px;
   }
 
   #menu-btn:not([hidden]) {
@@ -298,30 +380,34 @@ textarea {
     gap: 4px;
   }
 
-  main {
-    padding: 40px 20px;
+  .section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .page-title {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .page-title h1 {
+    font-size: 46px;
   }
 
   .hero {
-    margin-top: -40px;
-    padding: 56px 20px;
-  }
-
-  .hero h1 {
-    font-size: clamp(44px, 18vw, 96px);
+    padding-top: 32px;
+    padding-bottom: 64px;
   }
 
   .hero .role {
     font-size: 20px;
   }
 
-  .about,
-  .contact {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
   .profile-photo {
     max-width: 260px;
+  }
+
+  .form-panel {
+    padding: 22px 18px;
   }
 }
