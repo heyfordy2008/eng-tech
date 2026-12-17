@@ -11,7 +11,10 @@ if (hour < 12) {
   message = "Good evening!";
 }
 
-greeting.textContent = message + " Welcome to my portfolio.";
+// The greeting is only on the home page
+if (greeting) {
+  greeting.textContent = message + " Welcome to my portfolio.";
+}
 
 const themeBtn = document.getElementById("theme-btn");
 
